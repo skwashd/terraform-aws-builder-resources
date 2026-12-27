@@ -38,6 +38,9 @@ jobs:
       - name: Install Plugins
         id: tflint-plugins
         run: tflint --init
+        env:
+          # Authenticate the plugin downloads to avoid GitHub API rate limits.
+          GITHUB_TOKEN: ${{ github.token }}
 
       - name: Lint
         id: tflint
